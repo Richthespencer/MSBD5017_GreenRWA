@@ -1,0 +1,14 @@
+{
+  "roundId": 1,
+  "scenario": "Texas_2021_Uri_ColdWave",
+  "timestamp": 1614556799,
+  "portfolioNavBaseUsd": 89082898.71,
+  "portfolioNavStressUsd": 87336399.86,
+  "navLossBps": 196,
+  "cfLossBps": 9358,
+  "riskTier": 3,
+  "payoutRatioBps": 3500,
+  "maxDrawdownBps": 16063,
+  "totalDeficitUsd": 418150.38,
+  "signatureWitness": "SimulationEngine_v1.0_Deterministic"
+}

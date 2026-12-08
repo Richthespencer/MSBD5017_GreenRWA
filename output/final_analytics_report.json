@@ -1,0 +1,141 @@
+{
+  "scenarios": [
+    {
+      "key": "texas_freeze",
+      "name": "Texas Winter Storm Uri (Feb 2021)",
+      "hazard_type": "Extreme Freeze",
+      "region": "Austin, TX",
+      "wind_loss_pct": 43.9,
+      "solar_loss_pct": 37.3,
+      "transit_loss_pct": 23.2,
+      "cf_base": 446835.39,
+      "cf_stress": 28685.02,
+      "cf_loss_pct": 93.58,
+      "nav_loss_pct": 1.96,
+      "risk_tier": 3,
+      "payout_ratio_pct": 35.0
+    },
+    {
+      "key": "houston_harvey",
+      "name": "Houston Hurricane Harvey (Aug 2017)",
+      "hazard_type": "Windstorm & Flood",
+      "region": "Houston, TX",
+      "wind_loss_pct": 47.7,
+      "solar_loss_pct": 18.5,
+      "transit_loss_pct": 13.0,
+      "cf_base": 352914.36,
+      "cf_stress": 80017.55,
+      "cf_loss_pct": 77.33,
+      "nav_loss_pct": 1.8,
+      "risk_tier": 3,
+      "payout_ratio_pct": 35.0
+    },
+    {
+      "key": "phoenix_heatwave",
+      "name": "Phoenix Extreme Heatwave (Jul 2023)",
+      "hazard_type": "Extreme Heatwave",
+      "region": "Phoenix, AZ",
+      "wind_loss_pct": 12.1,
+      "solar_loss_pct": 14.7,
+      "transit_loss_pct": 22.7,
+      "cf_base": 375191.39,
+      "cf_stress": 199804.48,
+      "cf_loss_pct": 46.75,
+      "nav_loss_pct": 1.78,
+      "risk_tier": 3,
+      "payout_ratio_pct": 35.0
+    }
+  ],
+  "calibration_benchmarks": {
+    "texas_freeze": {
+      "source": "ERCOT Feb 2021 Outage Report",
+      "wind_loss_range": [
+        40.0,
+        48.0
+      ],
+      "solar_loss_range": [
+        30.0,
+        42.0
+      ]
+    },
+    "phoenix_heatwave": {
+      "source": "EIA / NREL Desert Southwest Heat Derating",
+      "wind_loss_range": [
+        10.0,
+        28.0
+      ],
+      "solar_loss_range": [
+        5.0,
+        18.0
+      ]
+    },
+    "houston_harvey": {
+      "source": "ERCOT / Houston METRO Harvey Impact",
+      "wind_loss_range": [
+        12.0,
+        30.0
+      ],
+      "solar_loss_range": [
+        15.0,
+        35.0
+      ]
+    }
+  },
+  "investor_metrics": {
+    "n_trials": 500,
+    "cf_loss_mean_pct": 93.76,
+    "cf_loss_ci95_pct": [
+      82.23,
+      105.72
+    ],
+    "error_bound_halfwidth_pct": 11.75,
+    "climate_var_95_pct": 103.37,
+    "climate_var_99_pct": 108.43,
+    "climate_var_95_usd": 461907.0,
+    "climate_var_99_usd": 484508.0,
+    "min_reserve_unprotected_usd": -168150.0,
+    "min_reserve_haircut_usd": -12738.0,
+    "end_reserve_unprotected_usd": -168150.0,
+    "end_reserve_haircut_usd": 18563.0
+  },
+  "insurance_comparison": {
+    "unprotected": {
+      "normal_month_yield_pct": 100.0,
+      "mid_crisis_reserve_usd": -168150.0,
+      "post_settlement_reserve_usd": -168150.0,
+      "basis_risk": "High (Insolvent)",
+      "response_time": "None"
+    },
+    "parametric_only": {
+      "normal_month_yield_pct": 92.0,
+      "mid_crisis_reserve_usd": -203897.0,
+      "post_settlement_reserve_usd": 46103.0,
+      "basis_risk": "Medium (Trigger != CF Loss)",
+      "response_time": "7\u201321 Days"
+    },
+    "onchain_haircut": {
+      "normal_month_yield_pct": 100.0,
+      "mid_crisis_reserve_usd": 122293.0,
+      "post_settlement_reserve_usd": 122293.0,
+      "basis_risk": "Zero (Direct CF Coupling)",
+      "response_time": "Instant (On-Chain)"
+    },
+    "hybrid": {
+      "normal_month_yield_pct": 97.0,
+      "mid_crisis_reserve_usd": 108888.0,
+      "post_settlement_reserve_usd": 258888.0,
+      "basis_risk": "Minimal (Tail Covered)",
+      "response_time": "Instant + Tail Buffer"
+    }
+  },
+  "defi_spillover": {
+    "initial_ltv_pct": 70.0,
+    "liquidation_threshold_pct": 82.0,
+    "unprotected_min_price": 75.6,
+    "unprotected_peak_ltv_pct": 92.6,
+    "unprotected_liquidated": true,
+    "haircut_min_price": 93.5,
+    "haircut_peak_ltv_pct": 74.9,
+    "haircut_liquidated": false
+  }
+}
